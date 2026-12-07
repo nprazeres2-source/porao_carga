@@ -9,8 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: ferramenta de bordo, direta e robusta
-   IDEA: plano de estiva desenhado à escala do porão
-   PICTURE: planta do Porão da Ré com grades de garrafas que se arrastam
+   IDEA: plano de estiva desenhado à escala de cada porão
+   PICTURE: planta do porão (Ré com 3 secções, Vante afunilado para a proa) com grades de garrafas que se arrastam
    COLOUR and TYPE: casco cinza-aço, laranja das garrafas, azul-mar; Barlow e Barlow Condensed
    LAYOUT: barra da viagem, números-chave, planta à esquerda, edição e resumo à direita */
 :root{color-scheme:light dark;--bg:light-dark(#f2f4f5,#101519);--card:light-dark(#fff,#1a2128);--ink:light-dark(#15202a,#e6ecf1);--mut:light-dark(#5b6975,#97a5b1);--line:light-dark(#d3dae0,#2e3943);--hull:light-dark(#34424e,#0b1015);--steel:light-dark(#4a5966,#7d8d9a);--deck:light-dark(#e7ecef,#1f2830);--acc:#f05a1e;--sea:light-dark(#1d6c88,#62b6d3);--bad:light-dark(#c62828,#ff6b6b);--warn:light-dark(#a35f00,#ffb74d)}
@@ -42,12 +42,12 @@ label{display:block;font-size:13px;color:var(--mut);font-weight:600}label>input,
 </style>
 <header class="top">
  <div class="tw">
-  <div class="brand"><h1>Carga dos Porões</h1><span id="hEmb">Plano de estiva</span></div>
+  <div class="brand"><h1>Carga dos Porões</h1><span id="hEmb">Porão da Ré e Porão de Vante</span></div>
   <div class="vs"><span class="num" id="hNum">Viagem</span>
    <button class="ib" id="bCfg" aria-label="Definições" title="Definições"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </div>
  </div>
- <nav class="tabs"><button data-t="plano" class="on">Plano de carga</button><button data-t="geral">Os dois porões</button><button data-t="lista">Lista de carga</button><button data-t="viagens">Viagens</button></nav>
+ <nav class="tabs"><button data-t="plano" class="on">Plano de carga</button><button data-t="lista">Lista de carga</button><button data-t="viagens">Viagens</button></nav>
 </header>
 
 <style>
@@ -56,16 +56,18 @@ main{max-width:1320px;margin:auto;padding:16px max(3vw,14px) 30px}
 .via summary{cursor:pointer;font-weight:700;min-height:28px}.via summary span{font-weight:500;color:var(--mut)}
 .vf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}.vf .w2{grid-column:1/-1}
 .note{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:12px;padding:10px 14px;border-radius:10px;background:light-dark(#fff1ea,#3a2116);font-size:15px}
-.seg{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}.seg button{min-height:48px;padding:0 20px;border-radius:10px;border:2px solid var(--line);background:var(--card);font:700 20px 'Barlow Condensed',sans-serif;cursor:pointer}.seg button.on{background:var(--hull);border-color:var(--hull);color:#fff}.seg small{font:500 14px Barlow,sans-serif;margin-left:6px;opacity:.8}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
 .k{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.k b{display:block;font:700 clamp(22px,3vw,30px)/1.1 'Barlow Condensed',sans-serif;white-space:nowrap}.k span{font-size:13px;color:var(--mut)}
 .k.al b{color:var(--bad)}
 .lay{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:start}
 @media(max-width:900px){.lay{grid-template-columns:minmax(0,1fr)}}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:4px;padding:4px;border-radius:10px;background:var(--deck);margin-bottom:10px}
+.seg button{min-height:48px;border:0;border-radius:8px;background:transparent;cursor:pointer;font-weight:700;font-size:17px;line-height:1.15;padding:4px 8px}.seg button small{display:block;font-weight:500;font-size:13px;color:var(--mut)}
+.seg button.on{background:var(--hull);color:#fff}.seg button.on small{color:#c3ced7}
 .addbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.addbar select{width:auto;flex:1 1 170px}
 .pl{width:100%;height:auto;max-height:82vh;display:block;user-select:none;-webkit-user-select:none}
-.hull{fill:none;stroke:var(--steel);stroke-width:10}.sec{fill:var(--deck);stroke:var(--steel);stroke-width:2}.gl{stroke:var(--line);stroke-width:1}.bh{stroke:var(--steel);stroke-width:7}.cl{stroke:var(--sea);stroke-width:1.5;stroke-dasharray:8 6;opacity:.7}
-.sl{font:700 18px 'Barlow Condensed',sans-serif;fill:var(--ink);text-anchor:middle}.sd{font:500 14px Barlow,sans-serif;fill:var(--mut);text-anchor:middle}.bow{font:700 20px 'Barlow Condensed',sans-serif;fill:var(--sea);text-anchor:middle}
+.hull{fill:none;stroke:var(--steel);stroke-width:14;stroke-linejoin:round}.sec{fill:var(--deck);stroke:var(--steel);stroke-width:2}.gl{stroke:var(--line);stroke-width:1}.bh{stroke:var(--steel);stroke-width:7}.cl{stroke:var(--sea);stroke-width:1.5;stroke-dasharray:8 6;opacity:.7}
+.sl{font:700 18px 'Barlow Condensed',sans-serif;fill:var(--ink);text-anchor:middle}.sd{font:500 14px Barlow,sans-serif;fill:var(--mut);text-anchor:middle}.st{font:600 14px Barlow,sans-serif;fill:var(--mut)}.bow{font:700 20px 'Barlow Condensed',sans-serif;fill:var(--sea);text-anchor:middle}
 .it{cursor:grab;touch-action:none}.it .box{stroke:rgb(0 0 0/.5);stroke-width:2;fill-opacity:.88}
 .it.hi .box{stroke:var(--warn);stroke-width:5}.it.bad .box{stroke:var(--bad);stroke-width:5;stroke-dasharray:12 6}.it.sel .box{stroke:var(--sea);stroke-width:6;stroke-dasharray:none}
 .il,.iw{text-anchor:middle;fill:#111;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round;pointer-events:none}.il{font:700 18px Barlow,sans-serif}.iw{font:600 15px Barlow,sans-serif}
@@ -98,10 +100,10 @@ main{max-width:1320px;margin:auto;padding:16px max(3vw,14px) 30px}
   </div>
  </details>
  <div id="exNote" class="note" hidden><span>Esta é uma carga de exemplo, para ver como a app funciona.</span><button class="btn" id="bLimpEx">Limpar exemplo</button></div>
- <div class="seg" id="seg" role="tablist" aria-label="Porão"></div>
  <div class="kpis" id="kpis"></div>
  <div class="lay">
   <div class="card">
+   <div class="seg" id="seg" role="tablist" aria-label="Porão"></div>
    <div class="addbar">
     <select id="aTipo" aria-label="Tipo de volume"></select>
     <select id="aSec" aria-label="Secção"></select>
@@ -110,7 +112,7 @@ main{max-width:1320px;margin:auto;padding:16px max(3vw,14px) 30px}
     <button class="btn" id="bPrint">Imprimir</button>
    </div>
    <div id="plan"></div>
-   <p class="hint">Arraste os volumes para os arrumar (encaixe de 5 cm). Toque num volume para o editar. No teclado: setas movem, R roda, Delete apaga, Ctrl+Z desfaz. A cruz vermelha é o centro de gravidade da carga.</p>
+   <p class="hint">Arraste os volumes para os arrumar (encaixe de 5 cm). Toque num volume para o editar. No teclado: setas movem, R roda, Delete apaga, Ctrl+Z desfaz. A cruz vermelha é o centro de gravidade da carga deste porão.</p>
   </div>
   <aside class="side">
    <div class="card" id="ed"></div>
@@ -127,19 +129,6 @@ table.tb{width:100%;border-collapse:collapse;font-size:15px}.tb th{text-align:le
 .empty{padding:30px 10px;text-align:center;color:var(--mut)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.stack tfoot tr{display:grid}.rb{justify-content:flex-start}}
 </style>
-<style>
-.gt{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
-.dist{display:flex;height:34px;border-radius:9px;overflow:hidden;margin:6px 0 4px;background:var(--deck)}.dist i{display:grid;place-items:center;color:#fff;font:700 15px Barlow,sans-serif;font-style:normal;white-space:nowrap;overflow:hidden;min-width:0}
-.gg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}@media(max-width:900px){.gg{grid-template-columns:minmax(0,1fr)}}
-.gc header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.gc h3{font-size:26px}.gc .pl{max-height:62vh;cursor:pointer}
-.gs{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:4px 12px;margin-top:8px;font-size:15px}.gs b{display:block;font:700 20px 'Barlow Condensed',sans-serif}
-</style>
-<section id="v-geral" class="view">
- <div class="hd"><h2>Os dois porões</h2><div class="acts"><button class="btn" id="bPrint3">Imprimir</button></div></div>
- <div id="geral"></div>
- <p class="hint">Toque numa planta ou num volume para o abrir no Plano de carga e editar.</p>
-</section>
-
 <section id="v-lista" class="view">
  <div class="hd"><h2>Lista de carga</h2><div class="acts"><button class="btn" id="bCsvV">Exportar CSV desta viagem</button><button class="btn" id="bPrint2">Imprimir</button></div></div>
  <div class="card" id="lst"></div>
@@ -164,7 +153,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:15px}.tb th{text-align:le
 .mod .tb input{min-width:80px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--hull);color:#fff;padding:10px 16px;border-radius:10px;z-index:60;display:none;max-width:90vw}
 #pr{display:none}
-@media print{body>*:not(#pr){display:none!important}#pr{display:block!important;color:#000;font:10.5pt/1.35 Barlow,Arial,sans-serif}#pr h1{font-size:20pt}#pr svg{width:100%;max-height:115mm}#pr table{width:100%;border-collapse:collapse;margin-top:8px}#pr th,#pr td{border:1px solid #999;padding:3px 5px;text-align:left}#pr .n{text-align:right}#pr .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 14px;margin:6px 0}.sig{display:flex;justify-content:space-between;gap:30px;margin-top:28px}.sig div{flex:1;border-top:1px solid #000;padding-top:4px;text-align:center}.pf{margin-top:16px;font-size:8.5pt;color:#555;text-align:center}}
+@media print{body>*:not(#pr){display:none!important}#pr{display:block!important;color:#000;font:10.5pt/1.35 Barlow,Arial,sans-serif}#pr h1{font-size:20pt}#pr h2{font-size:13pt;margin:6px 0 2px}#pr .pp{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px}#pr svg{width:100%;max-height:105mm}#pr table{width:100%;border-collapse:collapse;margin-top:8px}#pr th,#pr td{border:1px solid #999;padding:3px 5px;text-align:left}#pr .n{text-align:right}#pr .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 14px;margin:6px 0}.sig{display:flex;justify-content:space-between;gap:30px;margin-top:28px}.sig div{flex:1;border-top:1px solid #000;padding-top:4px;text-align:center}.pf{margin-top:16px;font-size:8.5pt;color:#555;text-align:center}}
 @page{size:A4;margin:12mm}
 </style>
 <footer class="foot">App criada por Nuno Prazeres · nprazeres2@gmail.com · 963198539</footer>
@@ -182,7 +171,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const r3=n=>Math.round(n*1000)/1000,c3=n=>Math.ceil(n*1000-1e-6)/1000;
+const r3=n=>Math.round(n*1000)/1000;
 const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:0};
 const nf=(n,d=0)=>Number(n||0).toLocaleString('pt-PT',{minimumFractionDigits:d,maximumFractionDigits:d});
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-5);
@@ -191,13 +180,13 @@ const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)
 const agora=()=>{const d=new Date();return p2(d.getHours())+':'+p2(d.getMinutes())};
 const dPT=s=>s?s.split('-').reverse().join('/'):'';
 const clone=o=>JSON.parse(JSON.stringify(o));
-const KEY='poroes_carga_v1',EPS=0.002;
+const KEY='porao_re_v1',EP=1e-3;
 
-/* lp = largura à proa (0 = secção retangular); lt = comprimento ao longo do qual afunila, medido a partir da proa */
+/* perfil do Porão de Vante: [distância à proa (m), largura (m)] */
+const VANTE={id:'va',por:'va',nome:'Porão de Vante',larg:6.70,comp:8.90,alt:3.00,pmax:0,perfil:[[0,2.70],[4.45,5.88],[8.90,6.70]]};
 const DEF={embarcacao:'',grid:0.05,
- poroes:[
-  {id:'vante',nome:'Porão de Vante',secs:[{id:'v1',nome:'Porão de Vante',larg:6.70,comp:8.90,alt:3.00,lp:2.70,lt:8.55,pmax:0}]},
-  {id:'re',nome:'Porão da Ré',secs:[{id:'bb',nome:'Lateral Bombordo',larg:2.0,comp:6.35,alt:2.5,lp:0,lt:0,pmax:0},{id:'ce',nome:'Central',larg:2.6,comp:6.35,alt:3.4,lp:0,lt:0,pmax:0},{id:'eb',nome:'Lateral Estibordo',larg:2.0,comp:6.35,alt:2.5,lp:0,lt:0,pmax:0}]}],
+ poroes:[{id:'re',nome:'Porão da Ré'},{id:'va',nome:'Porão de Vante'}],
+ secs:[{id:'bb',por:'re',nome:'Lateral Bombordo',larg:2.0,comp:6.35,alt:2.5,pmax:0},{id:'ce',por:'re',nome:'Central',larg:2.6,comp:6.35,alt:3.4,pmax:0},{id:'eb',por:'re',nome:'Lateral Estibordo',larg:2.0,comp:6.35,alt:2.5,pmax:0},VANTE],
  gas:{'13':{c:28,v:15,d:0.30},'45':{c:92,v:47,d:0.37}},
  grades:{'13':{w:1.30,l:1.30,h:0.70,tara:120,cap:16},'45':{w:1.20,l:1.20,h:1.45,tara:140,cap:9}},
  next:{}};
@@ -223,62 +212,62 @@ function seed(){const ano=new Date().getFullYear(),cfg=clone(DEF);cfg.next[ano]=
  const mk=(t,s,x,y,o)=>Object.assign(baseItem(t,s,cfg),{x,y},o||{});
  v.itens=[mk('grade13','ce',0,0,{desc:'Gás butano',dest:'Revendedor Madalena'}),mk('grade13','ce',1.3,0,{desc:'Gás butano'}),mk('grade13','ce',0,1.3,{desc:'Gás butano'}),mk('grade13','ce',1.3,1.3,{cheias:10,vazias:6,desc:'Gás butano'}),
   mk('grade45','bb',0.4,0,{desc:'Gás propano'}),mk('eur','eb',0.6,0,{desc:'Mercadoria diversa',peso:380}),mk('cx','eb',0.2,1.5,{desc:'Encomendas',niv:3}),
-  mk('grade13','v1',2.05,4.0,{desc:'Gás butano'}),mk('grade13','v1',3.35,4.0,{desc:'Gás butano'}),mk('pal','v1',2.85,6.2,{desc:'Material de construção',peso:900})];
- return {cfg,viagens:[v],atual:v.id,ph:'re'}}
+  mk('pal','va',2.2,7.6,{desc:'Materiais de construção',peso:900}),mk('bag','va',3.4,7.7,{desc:'Areia'})];
+ return {cfg,viagens:[v],atual:v.id,por:'re'}}
 function load(){let d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  if(!d||!Array.isArray(d.viagens)||!d.viagens.length)d=seed();
- d.cfg=Object.assign(clone(DEF),d.cfg||{});if(!d.cfg.poroes.some(h=>h.id===d.ph))d.ph=d.cfg.poroes[0].id;return d}
+ d.cfg=Object.assign(clone(DEF),d.cfg||{});const c=d.cfg;
+ c.secs.forEach(s=>{if(!s.por)s.por='re'});if(!c.secs.some(s=>s.por==='va'))c.secs.push(clone(VANTE));
+ if(!Array.isArray(c.poroes))c.poroes=clone(DEF.poroes);if(!c.poroes.some(p=>p.id===d.por))d.por='re';
+ return d}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
 let S=load(),sel=null,drag=null,undo=[];
 const V=()=>S.viagens.find(v=>v.id===S.atual)||S.viagens[0];
 const find=id=>V().itens.find(i=>i.id===id);
-const holds=()=>S.cfg.poroes;
-const H=()=>holds().find(h=>h.id===S.ph)||holds()[0];
-const secs=(h=H())=>h.secs;
-const secI=(id,h=H())=>h.secs.findIndex(s=>s.id===id);
-const secX=(i,h=H())=>h.secs.slice(0,i).reduce((a,s)=>a+ +s.larg,0);
-const Wt=(h=H())=>h.secs.reduce((a,s)=>a+ +s.larg,0);
-const Lt=(h=H())=>Math.max(...h.secs.map(s=>+s.comp));
-const secById=id=>{for(const h of holds())for(const s of h.secs)if(s.id===id)return s};
-const holdOf=id=>holds().find(h=>h.secs.some(s=>s.id===id));
-const nomeSec=id=>{const h=holdOf(id),s=secById(id);if(!h)return '—';return h.secs.length>1?`${h.nome} · ${s.nome}`:h.nome};
-const itensH=(v,h)=>v.itens.filter(i=>h.secs.some(s=>s.id===i.sec));
-const tap=s=>s.lp>0&&s.lp<s.larg&&s.lt>0;
-const halfW=(s,y)=>!tap(s)||y>=s.lt?s.larg/2:(+s.lp+(s.larg-s.lp)*Math.max(0,y)/s.lt)/2;
-const secArea=s=>tap(s)?s.lt*(+s.lp+ +s.larg)/2+(s.comp-s.lt)*s.larg:s.larg*s.comp;
-function inside(s,c){if(c.x<-EPS||c.y<-EPS||c.x+ +c.w>s.larg+EPS||c.y+ +c.l>s.comp+EPS)return false;
- if(!tap(s))return true;const m=s.larg/2,hw=halfW(s,+c.y);return c.x>=m-hw-EPS&&c.x+ +c.w<=m+hw+EPS}
-function clampIn(s,w,l,x,y){x=Math.max(0,Math.min(x,s.larg-w));y=Math.max(0,Math.min(y,s.comp-l));
- if(tap(s)){const m=s.larg/2;if(w>2*halfW(s,y))y=Math.min(s.comp-l,Math.max(y,c3(s.lt*(w-s.lp)/(s.larg-s.lp))));const hw=halfW(s,y);x=Math.max(c3(m-hw),Math.min(x,m+hw-w))}
- return {x:r3(x),y:r3(y)}}
-function poly(s,X){const L=s.larg*100,C=s.comp*100;if(!tap(s))return `${X},0 ${X+L},0 ${X+L},${C} ${X},${C}`;
- const m=L/2,lp=s.lp*50,T=s.lt*100;return `${X+m-lp},0 ${X+m+lp},0 ${X+L},${T} ${X+L},${C} ${X},${C} ${X},${T}`}
+const secs=()=>S.cfg.secs;
+const secO=id=>secs().find(s=>s.id===id);
+const porOf=s=>(s&&s.por)||'re';
+const secsP=p=>secs().filter(s=>porOf(s)===p);
+const porNome=p=>(S.cfg.poroes.find(x=>x.id===p)||{}).nome||p;
+const porCurto=p=>porNome(p).replace(/^Porão (da|de|do) /,'');
+const secNome=s=>!s?'—':secsP(porOf(s)).length>1?porCurto(porOf(s))+' · '+s.nome:s.nome;
+const ordS=s=>S.cfg.poroes.findIndex(p=>p.id===porOf(s))*100+secs().indexOf(s);
+const secX=s=>{let x=0;for(const k of secsP(porOf(s))){if(k===s)break;x+= +k.larg}return x};
+const Wt=p=>secsP(p).reduce((a,s)=>a+ +s.larg,0);
+const Lt=p=>Math.max(0,...secsP(p).map(s=>+s.comp));
+/* largura de uma secção à distância y da proa (perfil linear entre estações) */
+function largY(s,y){const P=s.perfil;if(!P)return +s.larg;if(y<=P[0][0])return P[0][1];for(let k=0;k<P.length-1;k++){const [y0,w0]=P[k],[y1,w1]=P[k+1];if(y<=y1)return y1===y0?w1:w0+(w1-w0)*(y-y0)/(y1-y0)}return P[P.length-1][1]}
+function minLarg(s,y0,y1){if(!s.perfil)return +s.larg;let m=Math.min(largY(s,y0),largY(s,y1));s.perfil.forEach(([y,w])=>{if(y>y0&&y<y1)m=Math.min(m,w)});return m}
+function xRange(s,y,l,w){const wm=minLarg(s,y,y+l),c=s.larg/2;return [c-wm/2,c+wm/2-w]}
+function areaS(s){const P=s.perfil;if(!P)return s.larg*s.comp;let a=0;for(let k=0;k<P.length-1;k++)a+=(P[k+1][0]-P[k][0])*(P[k][1]+P[k+1][1])/2;return a}
 const isGas=it=>it.gas!=null&&it.gas!=='';
 const pesoUn=it=>isGas(it)?num(it.tara)+num(it.cheias)*S.cfg.gas[it.gas].c+num(it.vazias)*S.cfg.gas[it.gas].v:num(it.peso);
 const pesoT=it=>pesoUn(it)*Math.max(1,num(it.niv));
 const ov=(a,b,e=1e-6)=>a.x<b.x+ +b.w-e&&b.x<a.x+ +a.w-e&&a.y<b.y+ +b.l-e&&b.y<a.y+ +a.l-e;
 function touch(){V().alterado=Date.now();save()}
 
-function analisa(v,h=H()){const col=new Set(),alt=new Set(),fora=new Set(),its=itensH(v,h);
- its.forEach((a,i)=>{const s=secById(a.sec);if(!inside(s,a))fora.add(a.id);if(a.h*a.niv>s.alt+1e-6)alt.add(a.id);
+function analisa(v){const col=new Set(),alt=new Set(),fora=new Set(),its=v.itens;
+ its.forEach((a,i)=>{const s=secO(a.sec);if(!s){fora.add(a.id);return}
+  const [x0,x1]=xRange(s,+a.y,+a.l,+a.w);
+  if(a.y<-EP||a.y+ +a.l>s.comp+EP||a.x<x0-EP||a.x>x1+EP)fora.add(a.id);
+  if(a.h*a.niv>s.alt+EP)alt.add(a.id);
   for(let j=i+1;j<its.length;j++){const b=its[j];if(b.sec===a.sec&&ov(a,b)){col.add(a.id);col.add(b.id)}}});
  return {col,alt,fora}}
-function stats(v,h=H()){const ss=h.secs.map(s=>({s,area:0,vol:0,peso:0,hmax:0,n:0,c:0,vz:0}));let mx=0,my=0,P=0;const W=Wt(h),L=Lt(h);
- for(const it of itensH(v,h)){const i=secI(it.sec,h),o=ss[i],p=pesoT(it),nv=Math.max(1,num(it.niv));
-  o.area+=it.w*it.l;o.vol+=it.w*it.l*it.h*nv;o.peso+=p;o.hmax=Math.max(o.hmax,it.h*nv);o.n++;
+function stats(v,p){const SS=p?secsP(p):secs(),ss=SS.map(s=>({s,area:0,vol:0,peso:0,hmax:0,n:0,c:0,vz:0}));let mx=0,my=0,P=0;
+ for(const it of v.itens){const s=secO(it.sec),k=SS.indexOf(s);if(k<0)continue;const o=ss[k],pp=pesoT(it),nv=Math.max(1,num(it.niv)),por=porOf(s);
+  o.area+=it.w*it.l;o.vol+=it.w*it.l*it.h*nv;o.peso+=pp;o.hmax=Math.max(o.hmax,it.h*nv);o.n++;
   if(isGas(it)){o.c+=num(it.cheias)*nv;o.vz+=num(it.vazias)*nv}
-  mx+=p*(secX(i,h)+ +it.x+it.w/2-W/2);my+=p*(+it.y+it.l/2-L/2);P+=p}
+  mx+=pp*(secX(s)+ +it.x+it.w/2-Wt(por)/2);my+=pp*(+it.y+it.l/2-Lt(por)/2);P+=pp}
  const T={peso:P,area:0,areaT:0,vol:0,volT:0,n:0,c:0,vz:0,tcg:P?mx/P:0,lcg:P?my/P:0,mt:mx};
- ss.forEach(o=>{const A=secArea(o.s);T.area+=o.area;T.areaT+=A;T.vol+=o.vol;T.volT+=A*o.s.alt;T.n+=o.n;T.c+=o.c;T.vz+=o.vz});
+ ss.forEach(o=>{const A=areaS(o.s);T.area+=o.area;T.areaT+=A;T.vol+=o.vol;T.volT+=A*o.s.alt;T.n+=o.n;T.c+=o.c;T.vz+=o.vz});
  return {ss,T}}
-function totV(v){const t={peso:0,n:0,c:0,vz:0};holds().forEach(h=>{const {T}=stats(v,h);t.peso+=T.peso;t.n+=T.n;t.c+=T.c;t.vz+=T.vz});return t}
-function avisos(v,h=H()){const A=analisa(v,h),{ss,T}=stats(v,h),out=[];const nm=id=>{const it=v.itens.find(i=>i.id===id);return it?(it.desc||TIPOS[it.tipo]?.n||'Volume'):'Volume'};
+function avisos(v){const A=analisa(v),{ss,T}=stats(v),out=[];const nm=id=>{const it=v.itens.find(i=>i.id===id);return it?(it.desc||TIPOS[it.tipo]?.n||'Volume')+' ('+porCurto(porOf(secO(it.sec)))+')':'Volume'};
  if(A.col.size)out.push(`${A.col.size} volumes sobrepostos: ${[...A.col].slice(0,4).map(nm).map(esc).join(', ')}${A.col.size>4?'…':''}`);
- A.fora.forEach(id=>out.push(`${esc(nm(id))} sai fora dos limites ou do costado`));
- A.alt.forEach(id=>out.push(`${esc(nm(id))} excede a altura da secção`));
- ss.forEach(o=>{if(o.s.pmax>0&&o.peso>o.s.pmax)out.push(`${esc(o.s.nome)}: peso acima do máximo (${nf(o.peso)} de ${nf(o.s.pmax)} kg)`)});
- if(Math.abs(T.tcg)>0.15)out.push(`Carga desequilibrada para ${T.tcg>0?'Estibordo':'Bombordo'} (${nf(Math.abs(T.tcg),2)} m do eixo)`);
+ A.fora.forEach(id=>out.push(`${esc(nm(id))} sai fora dos limites do porão`));
+ A.alt.forEach(id=>out.push(`${esc(nm(id))} excede a altura disponível`));
+ ss.forEach(o=>{if(o.s.pmax>0&&o.peso>o.s.pmax)out.push(`${esc(secNome(o.s))}: peso acima do máximo (${nf(o.peso)} de ${nf(o.s.pmax)} kg)`)});
+ if(Math.abs(T.tcg)>0.15)out.push(`Carga do barco desequilibrada para ${T.tcg>0?'Estibordo':'Bombordo'} (${nf(Math.abs(T.tcg),2)} m do eixo)`);
  return out}
 
 /* ---------- planta ---------- */
@@ -286,19 +275,22 @@ function short(it){if(isGas(it))return `${it.gas} kg · ${num(it.cheias)}C/${num
 function cil(it,w,l){const d=S.cfg.gas[it.gas].d*100,cols=Math.max(1,Math.floor((w-6)/d)),rows=Math.max(1,Math.floor((l-6)/d)),ox=(w-cols*d)/2,oy=(l-rows*d)/2,c=num(it.cheias),vz=num(it.vazias);let o='';
  for(let r=0;r<rows;r++)for(let k=0;k<cols;k++){const n=r*cols+k,cls=n<c?'cf':n<c+vz?'cv':'cs';o+=`<circle cx="${ox+k*d+d/2}" cy="${oy+r*d+d/2}" r="${d/2-2.5}" class="${cls}"/>`}
  return o}
-function planSVG(v,h,pr){const W=Wt(h)*100,L=Lt(h)*100,A=analisa(v,h),{T}=stats(v,h),one=h.secs.length===1;
- let o=`<svg viewBox="-70 -86 ${W+140} ${L+170}" class="pl" role="img" aria-label="Planta do ${esc(h.nome)}"><defs>${h.secs.map((s,i)=>`<clipPath id="cp-${pr||''}${esc(s.id)}"><polygon points="${poly(s,secX(i,h)*100)}"/></clipPath>`).join('')}</defs>`;
- h.secs.forEach((s,i)=>{o+=`<polygon points="${poly(s,secX(i,h)*100)}" class="hull" stroke-linejoin="round"/>`});
- h.secs.forEach((s,i)=>{const x=secX(i,h)*100,sw=s.larg*100,sl=s.comp*100;o+=`<polygon points="${poly(s,x)}" class="sec"/><g clip-path="url(#cp-${pr||''}${esc(s.id)})">`;
+function shape(s,cls){const x0=secX(s)*100;if(!s.perfil)return `<rect x="${x0}" y="0" width="${s.larg*100}" height="${s.comp*100}" class="${cls}"/>`;
+ const c=s.larg/2,P=s.perfil,L=P.map(([y,w])=>`${x0+(c-w/2)*100},${y*100}`),R=P.map(([y,w])=>`${x0+(c+w/2)*100},${y*100}`).reverse();return `<polygon points="${L.concat(R).join(' ')}" class="${cls}"/>`}
+function planSVG(v,pr,p){const SS=secsP(p),W=Wt(p)*100,L=Lt(p)*100,A=analisa(v),{T}=stats(v,p),pre=(pr?'p':'s')+p;
+ let o=`<svg viewBox="-70 -86 ${W+160} ${L+170}" class="pl" role="img" aria-label="Planta do ${esc(porNome(p))}"><defs>${SS.map((s,i)=>`<clipPath id="${pre}${i}">${shape(s,'')}</clipPath>`).join('')}</defs>`;
+ o+=SS.map(s=>shape(s,'hull')).join('');
+ SS.forEach((s,i)=>{const x=secX(s)*100,sw=s.larg*100,sl=s.comp*100;o+=shape(s,'sec')+`<g clip-path="url(#${pre}${i})">`;
   for(let g=50;g<sl;g+=50)o+=`<line x1="${x}" x2="${x+sw}" y1="${g}" y2="${g}" class="gl"/>`;
   for(let g=50;g<sw;g+=50)o+=`<line x1="${x+g}" x2="${x+g}" y1="0" y2="${sl}" class="gl"/>`;
   o+='</g>';
-  if(!one)o+=`<text x="${x+sw/2}" y="-24" class="sl">${esc(s.nome)}</text>`;
-  o+=`<text x="${x+sw/2}" y="${L+36}" class="sd">${tap(s)?`${nf(s.larg,2)} m (proa ${nf(s.lp,2)}) × ${nf(s.comp,2)} × ${nf(s.alt,2)} m alt.`:`${nf(s.larg,2)} × ${nf(s.comp,2)} × ${nf(s.alt,2)} m`}</text>`;
-  if(tap(s))o+=`<text x="${x+sw/2}" y="-20" class="sd">${nf(s.lp,2)} m</text>`;
+  if(SS.length>1)o+=`<text x="${x+sw/2}" y="-24" class="sl">${esc(s.nome)}</text>`;
+  o+=`<text x="${x+sw/2}" y="${L+36}" class="sd">${s.perfil?`Comprimento ${nf(s.comp,2)} m · altura ${nf(s.alt,2)} m`:`${nf(s.larg,2)} × ${nf(s.comp,2)} × ${nf(s.alt,2)} m`}</text>`;
+  if(s.perfil)s.perfil.forEach(([y,w])=>{const xr=x+(s.larg/2+w/2)*100;o+=`<line x1="${xr+8}" x2="${xr+20}" y1="${y*100}" y2="${y*100}" class="bh" style="stroke-width:2"/><text x="${xr+24}" y="${Math.min(L,Math.max(10,y*100+5))}" class="st">${nf(w,2)} m</text>`});
   if(i)o+=`<line x1="${x}" x2="${x}" y1="-10" y2="${L+10}" class="bh"/>`});
- o+=`<line x1="${W/2}" x2="${W/2}" y1="-10" y2="${L+10}" class="cl"/><text x="${W/2}" y="-58" class="bow">▲ PROA</text><text x="${W/2}" y="${L+72}" class="bow">RÉ</text><text transform="translate(-36 ${L/2}) rotate(-90)" class="sd">${nf(Lt(h),2)} m</text>`;
- for(const it of itensH(v,h)){const i=secI(it.sec,h),gx=(secX(i,h)+ +it.x)*100,gy=it.y*100,w=it.w*100,l=it.l*100,T0=TIPOS[it.tipo]||TIPOS.out;
+ if(SS.length===1)o+=`<text x="${W/2}" y="-24" class="sl">${esc(SS[0].nome)}</text>`;
+ o+=`<line x1="${W/2}" x2="${W/2}" y1="-10" y2="${L+10}" class="cl"/><text x="${W/2}" y="-58" class="bow">▲ PROA</text><text x="${W/2}" y="${L+72}" class="bow">RÉ</text><text transform="translate(-36 ${L/2}) rotate(-90)" class="sd">${nf(Lt(p),2)} m</text>`;
+ for(const it of v.itens){const s=secO(it.sec);if(!s||porOf(s)!==p)continue;const gx=(secX(s)+ +it.x)*100,gy=it.y*100,w=it.w*100,l=it.l*100,T0=TIPOS[it.tipo]||TIPOS.out;
   const cls='it'+(A.alt.has(it.id)?' hi':'')+(A.col.has(it.id)||A.fora.has(it.id)?' bad':'')+(it.id===sel&&!pr?' sel':'');
   o+=`<g data-id="${esc(it.id)}" class="${cls}" transform="translate(${gx} ${gy})"><rect width="${w}" height="${l}" rx="5" fill="${T0.cor}" class="box"/>`;
   if(isGas(it))o+=cil(it,w,l);
@@ -307,38 +299,40 @@ function planSVG(v,h,pr){const W=Wt(h)*100,L=Lt(h)*100,A=analisa(v,h),{T}=stats(
  if(T.peso)o+=`<g class="cg" transform="translate(${W/2+T.tcg*100} ${L/2+T.lcg*100})"><circle r="12"/><path d="M-19 0H19M0-19V19"/></g>`;
  return o+'</svg>'}
 const planEl=$('#plan');
-function renderPlan(){planEl.innerHTML=planSVG(V(),H())}
+function renderPlan(){planEl.innerHTML=planSVG(V(),false,S.por)}
 function pt(e){const s=planEl.querySelector('svg'),p=s.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(s.getScreenCTM().inverse())}
+function encaixa(s,it,lx,ly){ly=Math.max(0,Math.min(ly,s.comp-it.l));const [a,b]=xRange(s,ly,+it.l,+it.w);lx=b<a?s.larg/2-it.w/2:Math.max(a,Math.min(lx,b));return {x:r3(lx),y:r3(ly)}}
 planEl.addEventListener('pointerdown',e=>{const g=e.target.closest('g[data-id]');
  if(!g){if(sel){sel=null;renderPlan();renderEd()}return}
  const id=g.dataset.id,it=find(id);if(!it)return;sel=id;renderPlan();renderEd();
- const p=pt(e),i=secI(it.sec);drag={id,ox:p.x/100-(secX(i)+ +it.x),oy:p.y/100-it.y,moved:false,sx:e.clientX,sy:e.clientY,g:planEl.querySelector(`g[data-id="${CSS.escape(id)}"]`)};
+ const p=pt(e),s=secO(it.sec);drag={id,ox:p.x/100-(secX(s)+ +it.x),oy:p.y/100-it.y,moved:false,sx:e.clientX,sy:e.clientY,g:planEl.querySelector(`g[data-id="${CSS.escape(id)}"]`)};
  try{planEl.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
 planEl.addEventListener('pointermove',e=>{if(!drag)return;if(!drag.moved&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<5)return;drag.moved=true;
- const it=find(drag.id),p=pt(e),G=S.cfg.grid,nx=p.x/100-drag.ox,ny=p.y/100-drag.oy,cx=nx+it.w/2;let i=0;secs().forEach((s,k)=>{if(cx>=secX(k))i=k});
- const s=secs()[i],x0=secX(i),q=clampIn(s,+it.w,+it.l,Math.round((nx-x0)/G)*G,Math.round(ny/G)*G);
- drag.np={sec:s.id,x:q.x,y:q.y};drag.g.setAttribute('transform',`translate(${(x0+q.x)*100} ${q.y*100})`)});
+ const it=find(drag.id),p=pt(e),G=S.cfg.grid,nx=p.x/100-drag.ox,ny=p.y/100-drag.oy,cx=nx+it.w/2,SS=secsP(S.por);let s=SS[0];SS.forEach(k=>{if(cx>=secX(k))s=k});
+ const x0=secX(s),q=encaixa(s,it,Math.round((nx-x0)/G)*G,Math.round(ny/G)*G);
+ drag.np={sec:s.id,...q};drag.g.setAttribute('transform',`translate(${(x0+q.x)*100} ${q.y*100})`)});
 const endDrag=()=>{if(!drag)return;const d=drag;drag=null;if(d.moved&&d.np){const it=find(d.id);pushUndo();Object.assign(it,d.np);touch();renderAll()}};
 planEl.addEventListener('pointerup',endDrag);planEl.addEventListener('pointercancel',endDrag);
 
 function cand(edges,max,G){const a=new Set([0,...edges.map(r3)]);for(let t=0;t<=max+1e-6;t=r3(t+G))a.add(t);return [...a].filter(t=>t>=0&&t<=max+1e-6).sort((p,q)=>p-q)}
-function lugar(it,secId){const s=secById(secId),G=S.cfg.grid,oth=V().itens.filter(o=>o.id!==it.id&&o.sec===secId);
- for(const rot of [false,true]){const w=rot?+it.l:+it.w,l=rot?+it.w:+it.l;if(w>s.larg+1e-6||l>s.comp+1e-6)continue;
+function lugar(it,secId){const s=secO(secId),G=S.cfg.grid,oth=V().itens.filter(o=>o.id!==it.id&&o.sec===secId);
+ for(const rot of [false,true]){const w=rot?+it.l:+it.w,l=rot?+it.w:+it.l;if(l>s.comp+1e-6||w>s.larg+1e-6)continue;
   const xs=cand(oth.map(o=>+o.x+ +o.w),s.larg-w,G),ys=cand(oth.map(o=>+o.y+ +o.l),s.comp-l,G);
-  for(const y of ys){const xx=tap(s)?[...new Set([...xs,c3(s.larg/2-halfW(s,y))])].sort((a,b)=>a-b):xs;
-   for(const x of xx){const c={x,y,w,l};if(inside(s,c)&&!oth.some(o=>ov(c,o)))return c}}}
+  for(const y of ys){const [a,b]=xRange(s,y,l,w);if(b<a-1e-6)continue;
+   for(const x of [r3(Math.ceil(a*1000-1e-6)/1000),...xs.filter(x=>x>=a-1e-6&&x<=b+1e-6)]){if(x>b+1e-6)continue;const c={x,y,w,l};if(!oth.some(o=>ov(c,o)))return c}}}
  return null}
 function pushUndo(){undo.push(JSON.stringify(V().itens));if(undo.length>50)undo.shift();$('#bUndo').disabled=false}
 function desfazer(){if(!undo.length)return;V().itens=JSON.parse(undo.pop());if(sel&&!find(sel))sel=null;touch();renderAll();$('#bUndo').disabled=!undo.length;toast('Alteração desfeita.')}
 
 /* ---------- editor ---------- */
 const NUMF=['niv','l','w','h','cheias','vazias','tara','peso'];
+function secOpts(cur){return S.cfg.poroes.map(p=>`<optgroup label="${esc(p.nome)}">${secsP(p.id).map(s=>`<option value="${esc(s.id)}"${s.id===cur?' selected':''}>${esc(s.nome)}</option>`).join('')}</optgroup>`).join('')}
 function renderEd(){const box=$('#ed'),it=sel&&find(sel);
  if(!it){box.innerHTML='<h2 style="font-size:24px">Volume</h2><p class="mut" style="margin:6px 0 0">Toque num volume na planta para o editar, ou escolha o tipo e a secção acima e carregue em Adicionar.</p>';return}
  const T0=TIPOS[it.tipo]||TIPOS.out,g=isGas(it),inp=(f,lab,ex='',cls='')=>`<label class="${cls}">${lab}<input data-f="${f}" value="${esc(it[f])}" ${ex}></label>`,nm='type="number" step="0.01" min="0" inputmode="decimal"',ni='type="number" step="1" min="0" inputmode="numeric"';
  box.innerHTML=`<div class="edh"><h2>${esc(T0.n)}</h2></div><div class="fg">
  ${inp('desc','Descrição','list="dl-desc" autocomplete="off"','w2')}
- <label>Porão / secção<select data-f="sec">${holds().map(h=>`<optgroup label="${esc(h.nome)}">${h.secs.map(s=>`<option value="${esc(s.id)}"${s.id===it.sec?' selected':''}>${esc(s.nome)}</option>`).join('')}</optgroup>`).join('')}</select></label>
+ <label>Porão / secção<select data-f="sec">${secOpts(it.sec)}</select></label>
  ${inp('niv','Níveis empilhados',ni.replace('min="0"','min="1"'))}
  ${inp('l','Comprimento, proa-ré (m)',nm)}${inp('w','Largura (m)',nm)}${inp('h','Altura de 1 nível (m)',nm)}
  ${g?`<label>Garrafas de<select data-f="gas"><option value="13"${it.gas==='13'?' selected':''}>13 kg</option><option value="45"${it.gas==='45'?' selected':''}>45 kg</option></select></label>${inp('cheias','Cheias (por nível)',ni)}${inp('vazias','Vazias (por nível)',ni)}${inp('tara','Tara da grade (kg)',nm)}`:inp('peso','Peso unitário (kg)',nm)}
@@ -347,58 +341,57 @@ function renderEd(){const box=$('#ed'),it=sel&&find(sel);
  <div class="edm" id="edM"></div>
  <div class="acts"><button class="btn" data-a="rot">Rodar 90°</button><button class="btn" data-a="auto">Encaixar automático</button><button class="btn" data-a="dup">Duplicar</button><button class="btn d" data-a="del">Apagar</button></div>`;
  edMeta(it)}
-function edMeta(it){const m=$('#edM');if(!m)return;const s=secById(it.sec),nv=Math.max(1,num(it.niv)),ht=it.h*nv;
+function edMeta(it){const m=$('#edM');if(!m)return;const s=secO(it.sec),nv=Math.max(1,num(it.niv)),ht=it.h*nv;
  m.innerHTML=`<span>Peso total <b>${nf(pesoT(it))} kg</b></span><span>Volume <b>${nf(it.w*it.l*it.h*nv,2)} m³</b></span><span>Altura <b style="color:${s&&ht>s.alt?'var(--bad)':'inherit'}">${nf(ht,2)} / ${nf(s?.alt,2)} m</b></span>${isGas(it)?`<span>Garrafas <b>${num(it.cheias)*nv} C · ${num(it.vazias)*nv} V</b></span>`:''}`}
 let edPushed=false;
 $('#ed').addEventListener('focusin',e=>{if(e.target.dataset.f&&!edPushed){pushUndo();edPushed=true}});
 $('#ed').addEventListener('focusout',()=>{edPushed=false});
 function edSet(e){const f=e.target.dataset.f,it=sel&&find(sel);if(!f||!it)return;let v=e.target.value;
  if(NUMF.includes(f)){if(v==='')return;v=num(v);if(f==='niv')v=Math.max(1,Math.round(v));if(['cheias','vazias'].includes(f))v=Math.max(0,Math.round(v));if(['l','w','h'].includes(f)&&v<=0)return}
- if(f==='sec'){if(v===it.sec)return;const p=lugar(it,v);it.sec=v;if(p)Object.assign(it,p);else{Object.assign(it,clampIn(secById(v),+it.w,+it.l,0,0));toast('Sem espaço livre nessa secção — verifique a posição.')}
-  const h=holdOf(v);if(h.id!==S.ph){S.ph=h.id;touch();renderAll();return}}
+ if(f==='sec'){if(v===it.sec)return;const p=lugar(it,v);it.sec=v;if(p)Object.assign(it,p);else{Object.assign(it,encaixa(secO(v),it,0,0));toast('Sem espaço livre nesse local — verifique a posição.')}
+  const np=porOf(secO(v));if(np!==S.por){S.por=np;touch();fillAdd();renderAll();return}}
  else it[f]=v;
  touch();renderPlan();renderStats();renderLista();edMeta(it)}
 $('#ed').addEventListener('input',e=>{if(e.target.tagName!=='SELECT')edSet(e)});
 $('#ed').addEventListener('change',e=>{if(e.target.tagName==='SELECT'){if(!edPushed)pushUndo();edSet(e)}else renderAux()});
 $('#ed').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(a)acao(a.dataset.a)});
-async function acao(a){const it=sel&&find(sel);if(!it)return;const s=secById(it.sec);
- if(a==='rot'){pushUndo();[it.w,it.l]=[it.l,it.w];Object.assign(it,clampIn(s,+it.w,+it.l,+it.x,+it.y))}
- if(a==='auto'){const p=lugar(it,it.sec);if(!p){toast('Não há espaço livre para este volume nesta secção.');return}pushUndo();Object.assign(it,p)}
- if(a==='dup'){const c={...it,id:uid()},p=lugar(c,c.sec);if(!p){toast('Não há espaço livre para duplicar nesta secção.');return}pushUndo();Object.assign(c,p);V().itens.push(c);sel=c.id}
+async function acao(a){const it=sel&&find(sel);if(!it)return;const s=secO(it.sec);
+ if(a==='rot'){pushUndo();[it.w,it.l]=[it.l,it.w];Object.assign(it,encaixa(s,it,+it.x,+it.y))}
+ if(a==='auto'){const p=lugar(it,it.sec);if(!p){toast('Não há espaço livre para este volume aqui.');return}pushUndo();Object.assign(it,p)}
+ if(a==='dup'){const c={...it,id:uid()},p=lugar(c,c.sec);if(!p){toast('Não há espaço livre para duplicar aqui.');return}pushUndo();Object.assign(c,p);V().itens.push(c);sel=c.id}
  if(a==='del'){if(!await confirma(`Apagar «${it.desc||TIPOS[it.tipo]?.n||'volume'}» da carga?`))return;pushUndo();V().itens=V().itens.filter(i=>i.id!==it.id);sel=null}
  touch();renderAll()}
 
 /* ---------- resumo ---------- */
 function meter(lab,v,max,txt){const p=max>0?v/max*100:0;return `<div class="mr"><span>${lab}</span><div class="mt"><i class="${p>100?'x':''}" style="width:${Math.min(100,p)}%"></i></div><em>${txt}</em></div>`}
-function renderSeg(){const v=V();$('#seg').innerHTML=holds().map(h=>{const {T}=stats(v,h);return `<button role="tab" aria-selected="${h.id===S.ph}" data-h="${esc(h.id)}" class="${h.id===S.ph?'on':''}">${esc(h.nome)}<small>${nf(T.peso)} kg</small></button>`}).join('')}
-$('#seg').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b||b.dataset.h===S.ph)return;S.ph=b.dataset.h;sel=null;save();fillAdd();renderAll()});
-function renderStats(){const v=V(),h=H(),{ss,T}=stats(v,h),av=avisos(v,h),tv=totV(v);renderSeg();
- $('#kpis').innerHTML=[[nf(T.peso)+' kg','Peso neste porão'],[T.n,'Volumes neste porão'],[`${nf(T.c)} · ${nf(T.vz)}`,'Garrafas cheias · vazias'],[nf(T.areaT?T.area/T.areaT*100:0)+' %','Ocupação do piso'],[nf(T.volT?T.vol/T.volT*100:0)+' %','Ocupação em volume'],[T.peso?(Math.abs(T.tcg)<0.005?'Ao centro':nf(Math.abs(T.tcg),2)+' m '+(T.tcg>0?'EB':'BB')):'—','Centro de gravidade',Math.abs(T.tcg)>0.15],[nf(tv.peso)+' kg',`Total da viagem · ${tv.n} vol.`]].map(k=>`<div class="k${k[2]?' al':''}"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
- const pct=Math.max(0,Math.min(100,50+T.tcg/(Wt(h)/2)*50));
- $('#res').innerHTML=`<h2>${ss.length>1?'Ocupação por secção':'Ocupação'}</h2>${ss.map(o=>{const A=secArea(o.s),Vo=A*o.s.alt;return `<div class="sr"><header>${esc(o.s.nome)}<span>${o.n} vol. · ${nf(o.peso)} kg</span></header>
+function renderSeg(){const v=V();$('#seg').innerHTML=S.cfg.poroes.map(p=>{const {T}=stats(v,p.id);return `<button role="tab" aria-selected="${p.id===S.por}" class="${p.id===S.por?'on':''}" data-p="${esc(p.id)}">${esc(p.nome)}<small>${T.n} vol. · ${nf(T.peso)} kg</small></button>`}).join('')}
+$('#seg').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b||b.dataset.p===S.por)return;S.por=b.dataset.p;sel=null;save();fillAdd();renderAll()});
+function renderStats(){const v=V(),P=S.por,{ss,T}=stats(v,P),G=stats(v).T,av=avisos(v);
+ $('#kpis').innerHTML=[[nf(G.peso)+' kg','Peso total do barco'],[nf(T.peso)+' kg','Peso no '+porNome(P)],[T.n,'Volumes neste porão'],[`${nf(T.c)} · ${nf(T.vz)}`,'Garrafas cheias · vazias'],[nf(T.areaT?T.area/T.areaT*100:0)+' %','Ocupação do piso'],[G.peso?(Math.abs(G.tcg)<0.005?'Ao centro':nf(Math.abs(G.tcg),2)+' m '+(G.tcg>0?'EB':'BB')):'—','CG transversal do barco',Math.abs(G.tcg)>0.15]].map(k=>`<div class="k${k[2]?' al':''}"><b>${k[0]}</b><span>${esc(k[1])}</span></div>`).join('');
+ const half=Math.max(...S.cfg.poroes.map(p=>Wt(p.id)))/2,pct=Math.max(0,Math.min(100,50+G.tcg/half*50));
+ $('#res').innerHTML=`<h2>Ocupação — ${esc(porNome(P))}</h2>${ss.map(o=>{const A=areaS(o.s),Vo=A*o.s.alt;return `<div class="sr"><header>${esc(o.s.nome)}<span>${o.n} vol. · ${nf(o.peso)} kg</span></header>
   ${meter('Piso',o.area,A,`${nf(o.area,1)} / ${nf(A,1)} m²`)}${meter('Volume',o.vol,Vo,`${nf(o.vol,1)} / ${nf(Vo,1)} m³`)}${meter('Altura',o.hmax,o.s.alt,`${nf(o.hmax,2)} / ${nf(o.s.alt,2)} m`)}${o.s.pmax>0?meter('Peso',o.peso,o.s.pmax,`${nf(o.peso)} / ${nf(o.s.pmax)} kg`):''}</div>`}).join('')}
-  <h3>Equilíbrio transversal</h3><div class="bal"><span>BB</span><div class="bt" role="img" aria-label="Posição do centro de gravidade"><i style="left:${pct}%"></i></div><span>EB</span></div>
-  <p style="margin:8px 0 0;font-size:15px">${T.peso?`CG ${Math.abs(T.tcg)<0.005?'sobre o eixo':`a ${nf(Math.abs(T.tcg),2)} m para ${T.tcg>0?'Estibordo':'Bombordo'}`} · momento ${nf(Math.abs(T.mt))} kg·m<br>CG longitudinal a ${nf(Math.abs(T.lcg),2)} m para ${T.lcg>0?'ré':'vante'} do meio do porão`:'Sem carga neste porão.'}</p>
+  <p style="margin:6px 0 0;font-size:15px">${T.peso?`CG deste porão a ${nf(Math.abs(T.lcg),2)} m para ${T.lcg>0?'ré':'vante'} do seu meio e ${Math.abs(T.tcg)<0.005?'sobre o eixo':nf(Math.abs(T.tcg),2)+' m para '+(T.tcg>0?'Estibordo':'Bombordo')}.`:'Porão vazio.'}</p>
+  <h3>Equilíbrio transversal do barco</h3><div class="bal"><span>BB</span><div class="bt" role="img" aria-label="Posição do centro de gravidade"><i style="left:${pct}%"></i></div><span>EB</span></div>
+  <p style="margin:8px 0 0;font-size:15px">${G.peso?`CG dos dois porões ${Math.abs(G.tcg)<0.005?'sobre o eixo':`a ${nf(Math.abs(G.tcg),2)} m para ${G.tcg>0?'Estibordo':'Bombordo'}`} · momento ${nf(Math.abs(G.mt))} kg·m`:'Sem carga.'}</p>
   <h3>Avisos</h3>${av.length?`<ul class="av">${av.map(a=>`<li>${a}</li>`).join('')}</ul>`:'<p class="ok" style="margin:0">Sem problemas detetados.</p>'}`}
 
 /* ---------- lista ---------- */
-const hIdx=id=>holds().findIndex(h=>h.secs.some(s=>s.id===id));
-function ordem(v){return [...v.itens].sort((a,b)=>hIdx(a.sec)-hIdx(b.sec)||secI(a.sec,holdOf(a.sec))-secI(b.sec,holdOf(b.sec))||a.y-b.y||a.x-b.x)}
-function linhaT(it,acts){const nv=Math.max(1,num(it.niv)),T0=TIPOS[it.tipo]||TIPOS.out;return `<tr>
-  <td>${esc(nomeSec(it.sec))}</td><td><span class="dot" style="background:${T0.cor}"></span>${esc(it.desc||T0.n)}${it.desc?`<br><small class="mut">${esc(T0.n)}</small>`:''}</td>
-  <td class="n">${nf(it.l,2)} × ${nf(it.w,2)} × ${nf(it.h,2)}</td><td class="n">${nv}</td><td class="n">${isGas(it)?`${num(it.cheias)*nv} / ${num(it.vazias)*nv}`:''}</td><td class="n">${nf(pesoT(it))}</td><td>${esc(it.dest)}</td>
-  ${acts?`<td><div class="rb"><button class="btn" data-ver="${esc(it.id)}">Ver na planta</button><button class="btn d" data-del="${esc(it.id)}">Apagar</button></div></td>`:''}</tr>`}
-function renderLista(){const v=V(),t=totV(v);
+function ordem(v){return [...v.itens].sort((a,b)=>ordS(secO(a.sec))-ordS(secO(b.sec))||a.y-b.y||a.x-b.x)}
+function renderLista(){const v=V(),{T}=stats(v);
  if(!v.itens.length){$('#lst').innerHTML='<p class="empty">Ainda não há carga nesta viagem. Adicione volumes no separador Plano de carga.</p>';return}
- $('#lst').innerHTML=`<table class="tb stack"><thead><tr><th>Porão</th><th>Volume</th><th>C × L × A (m)</th><th class="n">Níveis</th><th class="n">Garrafas C/V</th><th class="n">Peso (kg)</th><th>Destinatário</th><th></th></tr></thead><tbody>${ordem(v).map(it=>linhaT(it,true)).join('')}</tbody>
-  <tfoot><tr><td>Total</td><td>${t.n} volumes</td><td></td><td></td><td class="n">${nf(t.c)} / ${nf(t.vz)}</td><td class="n">${nf(t.peso)}</td><td></td><td></td></tr></tfoot></table>`}
+ $('#lst').innerHTML=`<table class="tb stack"><thead><tr><th>Porão / secção</th><th>Volume</th><th>C × L × A (m)</th><th class="n">Níveis</th><th class="n">Garrafas C/V</th><th class="n">Peso (kg)</th><th>Destinatário</th><th></th></tr></thead><tbody>${ordem(v).map(it=>{const nv=Math.max(1,num(it.niv)),T0=TIPOS[it.tipo]||TIPOS.out;return `<tr>
+  <td>${esc(secNome(secO(it.sec)))}</td><td><span class="dot" style="background:${T0.cor}"></span>${esc(it.desc||T0.n)}${it.desc?`<br><small class="mut">${esc(T0.n)}</small>`:''}</td>
+  <td class="n">${nf(it.l,2)} × ${nf(it.w,2)} × ${nf(it.h,2)}</td><td class="n">${nv}</td><td class="n">${isGas(it)?`${num(it.cheias)*nv} / ${num(it.vazias)*nv}`:''}</td><td class="n">${nf(pesoT(it))}</td><td>${esc(it.dest)}</td>
+  <td><div class="rb"><button class="btn" data-ver="${esc(it.id)}">Ver na planta</button><button class="btn d" data-del="${esc(it.id)}">Apagar</button></div></td></tr>`}).join('')}</tbody>
+  <tfoot><tr><td>Total</td><td>${T.n} volumes</td><td></td><td></td><td class="n">${nf(T.c)} / ${nf(T.vz)}</td><td class="n">${nf(T.peso)}</td><td></td><td></td></tr></tfoot></table>`}
 $('#lst').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.ver){const it=find(b.dataset.ver);if(!it)return;sel=it.id;S.ph=holdOf(it.sec).id;fillAdd();tab('plano');renderAll()}
+ if(b.dataset.ver){const it=find(b.dataset.ver);if(!it)return;sel=it.id;S.por=porOf(secO(it.sec));save();fillAdd();tab('plano');renderAll()}
  if(b.dataset.del){const it=find(b.dataset.del);if(!it||!await confirma(`Apagar «${it.desc||TIPOS[it.tipo]?.n}» da carga?`))return;pushUndo();V().itens=V().itens.filter(i=>i.id!==it.id);if(sel===it.id)sel=null;touch();renderAll()}});
 
 /* ---------- viagens ---------- */
 function renderViagens(){const vs=[...S.viagens].sort((a,b)=>b.ano-a.ano||b.num-a.num);
- $('#vgs').innerHTML=`<table class="tb stack"><thead><tr><th>Nº</th><th>Data</th><th>Percurso</th><th>Mestre</th><th class="n">Volumes</th><th class="n">Garrafas C/V</th><th class="n">Peso (kg)</th><th></th></tr></thead><tbody>${vs.map(v=>{const T=totV(v);return `<tr class="${v.id===S.atual?'cur':''}">
+ $('#vgs').innerHTML=`<table class="tb stack"><thead><tr><th>Nº</th><th>Data</th><th>Percurso</th><th>Mestre</th><th class="n">Volumes</th><th class="n">Garrafas C/V</th><th class="n">Peso (kg)</th><th></th></tr></thead><tbody>${vs.map(v=>{const {T}=stats(v);return `<tr class="${v.id===S.atual?'cur':''}">
  <td><b>${v.num}/${v.ano}</b></td><td>${dPT(v.data)} ${esc(v.hora)}</td><td>${esc(v.origem||'—')} → ${esc(v.destino||'—')}</td><td>${esc(v.mestre)}</td><td class="n">${T.n}</td><td class="n">${nf(T.c)} / ${nf(T.vz)}</td><td class="n">${nf(T.peso)}</td>
  <td><div class="rb">${v.id===S.atual?'<span class="ok" style="align-self:center">Aberta</span>':`<button class="btn" data-ab="${esc(v.id)}">Abrir</button>`}<button class="btn d" data-dv="${esc(v.id)}">Apagar</button></div></td></tr>`}).join('')}</tbody></table>`}
 $('#vgs').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
@@ -411,7 +404,7 @@ function criarViagem(copiar){const ano=new Date().getFullYear(),n=S.cfg.next[ano
 $('#bNova').onclick=()=>criarViagem(false);$('#bNovaC').onclick=()=>criarViagem(true);
 
 /* ---------- cabeçalho da viagem ---------- */
-function renderVia(){const v=V();$('#hNum').textContent=`Viagem Nº ${v.num}/${v.ano}`;$('#hEmb').textContent=S.cfg.embarcacao?S.cfg.embarcacao+' · Plano de estiva':'Plano de estiva';
+function renderVia(){const v=V();$('#hNum').textContent=`Viagem Nº ${v.num}/${v.ano}`;$('#hEmb').textContent=(S.cfg.embarcacao?S.cfg.embarcacao+' · ':'')+'Porão da Ré e Porão de Vante';
  $$('[data-v]').forEach(i=>{if(document.activeElement!==i)i.value=v[i.dataset.v]||''});viaSum();$('#exNote').hidden=!v.exemplo}
 function viaSum(){const v=V();$('#viaSum').textContent=`· ${dPT(v.data)} ${v.hora||''} · ${v.origem||'—'} → ${v.destino||'—'}`}
 $$('[data-v]').forEach(i=>{i.addEventListener('input',()=>{V()[i.dataset.v]=i.value;touch();viaSum()});i.addEventListener('change',()=>{renderViagens();renderAux()})});
@@ -423,22 +416,12 @@ function renderAux(){const set={desc:new Set(),rem:new Set(),dest:new Set(),port
  for(const k in set)$('#dl-'+k).innerHTML=[...set[k]].sort().map(x=>`<option value="${esc(x)}">`).join('')}
 
 /* ---------- geral ---------- */
-function renderGeral(){const v=V(),t=totV(v),cores=['var(--sea)','var(--acc)','var(--steel)'];
- const hs=holds().map((h,i)=>({h,i,...stats(v,h),av:avisos(v,h)}));
- $('#geral').innerHTML=`<div class="gt">${[[nf(t.peso)+' kg','Peso total da viagem'],[t.n,'Volumes'],[`${nf(t.c)} · ${nf(t.vz)}`,'Garrafas cheias · vazias'],[`${v.num}/${v.ano}`,`${esc(v.origem||'—')} → ${esc(v.destino||'—')}`]].map(k=>`<div class="k"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div>
- <div class="card" style="margin-bottom:14px"><b>Distribuição do peso</b><div class="dist">${t.peso?hs.map(o=>`<i style="width:${o.T.peso/t.peso*100}%;background:${cores[o.i%3]}" title="${esc(o.h.nome)}">${o.T.peso/t.peso>0.12?`${esc(o.h.nome)} ${nf(o.T.peso/t.peso*100)} %`:''}</i>`).join(''):''}</div>
- <span class="mut" style="font-size:14px">${t.peso?hs.map(o=>`${esc(o.h.nome)}: ${nf(o.T.peso)} kg (${nf(o.T.peso/t.peso*100)} %)`).join(' · '):'Sem carga nesta viagem.'}</span></div>
- <div class="gg">${hs.map(o=>`<div class="card gc" data-gh="${esc(o.h.id)}"><header><h3>${esc(o.h.nome)}</h3><span class="mut">${o.T.n} vol. · ${nf(o.T.peso)} kg</span></header>
-  ${planSVG(v,o.h,'g')}
-  <div class="gs"><span>Garrafas C · V<b>${nf(o.T.c)} · ${nf(o.T.vz)}</b></span><span>Piso<b>${nf(o.T.areaT?o.T.area/o.T.areaT*100:0)} %</b></span><span>Volume<b>${nf(o.T.volT?o.T.vol/o.T.volT*100:0)} %</b></span><span>CG transversal<b style="color:${Math.abs(o.T.tcg)>0.15?'var(--bad)':'inherit'}">${o.T.peso?(Math.abs(o.T.tcg)<0.005?'Ao centro':nf(Math.abs(o.T.tcg),2)+' m '+(o.T.tcg>0?'EB':'BB')):'—'}</b></span></div>
-  ${o.av.length?`<ul class="av" style="margin-top:8px">${o.av.map(a=>`<li>${a}</li>`).join('')}</ul>`:''}</div>`).join('')}</div>`}
-$('#geral').addEventListener('click',e=>{const c=e.target.closest('[data-gh]');if(!c)return;const g=e.target.closest('g[data-id]');S.ph=c.dataset.gh;sel=g?g.dataset.id:null;save();fillAdd();tab('plano');renderAll();window.scrollTo(0,0)});
-function renderAll(){renderVia();renderPlan();renderEd();renderStats();renderGeral();renderLista();renderViagens();renderAux()}
-function tab(t){if(t==='geral')renderGeral();$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+t))}
+function renderAll(){renderVia();renderSeg();renderPlan();renderEd();renderStats();renderLista();renderViagens();renderAux()}
+function tab(t){$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+t))}
 $$('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
-function fillAdd(){$('#aTipo').innerHTML=Object.entries(TIPOS).map(([k,t])=>`<option value="${k}">${esc(t.n)}</option>`).join('');const ss=secs();$('#aSec').innerHTML=ss.map(s=>`<option value="${esc(s.id)}">${esc(s.nome)}</option>`).join('');$('#aSec').value=ss[Math.floor((ss.length-1)/2)].id;$('#aSec').hidden=ss.length<2}
+function fillAdd(){$('#aTipo').innerHTML=Object.entries(TIPOS).map(([k,t])=>`<option value="${k}">${esc(t.n)}</option>`).join('');const SS=secsP(S.por);$('#aSec').innerHTML=SS.map(s=>`<option value="${esc(s.id)}">${esc(s.nome)}</option>`).join('');if(SS.some(s=>s.id==='ce'))$('#aSec').value='ce';$('#aSec').hidden=SS.length<2}
 $('#bAdd').onclick=()=>{const t=$('#aTipo').value,sid=$('#aSec').value,it=baseItem(t,sid),p=lugar(it,sid);pushUndo();
- if(p)Object.assign(it,p);else{Object.assign(it,clampIn(secById(sid),+it.w,+it.l,0,0));toast('Sem espaço livre — volume colocado no início, verifique.')}
+ if(p)Object.assign(it,p);else{Object.assign(it,encaixa(secO(sid),it,0,0));toast('Sem espaço livre — volume colocado, verifique a posição.')}
  V().itens.push(it);sel=it.id;touch();renderAll()};
 $('#bUndo').onclick=desfazer;
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3200)}
@@ -448,9 +431,9 @@ function confirma(msg,ok='Apagar'){return new Promise(res=>{$('#cMsg').textConte
 document.addEventListener('keydown',e=>{if($('.mod.on')){if(e.key==='Escape')$$('.mod.on').forEach(m=>m.classList.remove('on'));return}
  if(e.target.closest('input,select,textarea'))return;
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();desfazer();return}
- const it=sel&&find(sel);if(!it||!$('#v-plano').classList.contains('on'))return;const G=S.cfg.grid,s=secById(it.sec);
+ const it=sel&&find(sel);if(!it||!$('#v-plano').classList.contains('on'))return;const G=S.cfg.grid,s=secO(it.sec);
  const mv={ArrowLeft:[-G,0],ArrowRight:[G,0],ArrowUp:[0,-G],ArrowDown:[0,G]}[e.key];
- if(mv){e.preventDefault();pushUndo();Object.assign(it,clampIn(s,+it.w,+it.l,+it.x+mv[0],+it.y+mv[1]));touch();renderPlan();renderStats()}
+ if(mv){e.preventDefault();pushUndo();Object.assign(it,encaixa(s,it,+it.x+mv[0],+it.y+mv[1]));touch();renderPlan();renderStats()}
  else if(e.key==='r'||e.key==='R')acao('rot');else if(e.key==='Delete'){e.preventDefault();acao('del')}});
 
 /* ---------- exportar / importar ---------- */
@@ -459,50 +442,54 @@ function exportar(nome,txt,mime){$('#xNome').textContent=nome;$('#xTxt').value=t
  $('#xCp').onclick=async()=>{try{await navigator.clipboard.writeText(txt);toast('Copiado.')}catch(e){$('#xTxt').select();toast('Selecione o texto e copie.')}}}
 const cc=v=>{const s=typeof v==='number'?String(v).replace('.',','):String(v??'');return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
 const CABS=['Nº','Ano','Data','Hora','Origem','Destino','Mestre','Porão','Secção','Tipo','Descrição','Comprimento (m)','Largura (m)','Altura (m)','Níveis','Garrafas','Cheias','Vazias','Peso total (kg)','Nº ONU','Remetente','Destinatário','Observações'];
-const linhas=v=>ordem(v).map(it=>{const nv=Math.max(1,num(it.niv)),g=isGas(it);return [v.num,v.ano,dPT(v.data),v.hora,v.origem,v.destino,v.mestre,holdOf(it.sec)?.nome,secById(it.sec)?.nome,TIPOS[it.tipo]?.n,it.desc,+it.l,+it.w,+it.h,nv,g?it.gas+' kg':'',g?num(it.cheias)*nv:'',g?num(it.vazias)*nv:'',Math.round(pesoT(it)*10)/10,it.onu,it.rem,it.dest,it.obs].map(cc).join(';')});
+const linhas=v=>ordem(v).map(it=>{const nv=Math.max(1,num(it.niv)),g=isGas(it),s=secO(it.sec);return [v.num,v.ano,dPT(v.data),v.hora,v.origem,v.destino,v.mestre,porNome(porOf(s)),s?.nome,TIPOS[it.tipo]?.n,it.desc,+it.l,+it.w,+it.h,nv,g?it.gas+' kg':'',g?num(it.cheias)*nv:'',g?num(it.vazias)*nv:'',Math.round(pesoT(it)*10)/10,it.onu,it.rem,it.dest,it.obs].map(cc).join(';')});
 const csv=vs=>'﻿'+[CABS.join(';'),...vs.flatMap(linhas)].join('\r\n');
 $('#bCsvV').onclick=()=>{const v=V();exportar(`carga_poroes_${v.num}-${v.ano}.csv`,csv([v]),'text/csv')};
 $('#bCsvH').onclick=()=>exportar(`historico_poroes_${hoje()}.csv`,csv([...S.viagens].sort((a,b)=>a.ano-b.ano||a.num-b.num)),'text/csv');
 $('#bJson').onclick=()=>exportar(`copia_poroes_${hoje()}.json`,JSON.stringify(S,null,1),'application/json');
 $('#fImp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let d;try{d=JSON.parse(await f.text())}catch(_){toast('Ficheiro inválido.');return}
- if(!d||!Array.isArray(d.viagens)||!d.viagens.length||!d.cfg||!Array.isArray(d.cfg.poroes)){toast('Este ficheiro não é uma cópia desta app.');return}
+ if(!d||!Array.isArray(d.viagens)||!d.viagens.length||!d.cfg){toast('Este ficheiro não é uma cópia desta app.');return}
  if(!await confirma(`Substituir todos os dados atuais pelas ${d.viagens.length} viagens do ficheiro?`,'Substituir'))return;
- d.cfg=Object.assign(clone(DEF),d.cfg);const ids=new Set(d.cfg.poroes.flatMap(h=>h.secs.map(s=>s.id)));
- d.viagens.forEach(v=>{v.itens=(v.itens||[]).filter(i=>i&&i.id&&ids.has(i.sec)).map(i=>{NUMF.concat(['x','y']).forEach(k=>{if(i[k]!=null&&i[k]!=='')i[k]=num(i[k])});return i})});
- if(!d.viagens.some(v=>v.id===d.atual))d.atual=d.viagens[0].id;if(!d.cfg.poroes.some(h=>h.id===d.ph))d.ph=d.cfg.poroes[0].id;S=d;sel=null;undo=[];save();fillAdd();renderAll();toast('Cópia importada.')};
+ d.cfg=Object.assign(clone(DEF),d.cfg);d.cfg.secs.forEach(s=>{if(!s.por)s.por='re'});if(!d.cfg.secs.some(s=>s.por==='va'))d.cfg.secs.push(clone(VANTE));if(!Array.isArray(d.cfg.poroes))d.cfg.poroes=clone(DEF.poroes);if(!d.cfg.poroes.some(p=>p.id===d.por))d.por='re';
+ d.viagens.forEach(v=>{v.itens=(v.itens||[]).filter(i=>i&&i.id).map(i=>{NUMF.concat(['x','y']).forEach(k=>{if(i[k]!=null&&i[k]!=='')i[k]=num(i[k])});return i})});
+ if(!d.viagens.some(v=>v.id===d.atual))d.atual=d.viagens[0].id;S=d;sel=null;undo=[];save();fillAdd();renderAll();toast('Cópia importada.')};
 
 /* ---------- definições ---------- */
 $('#bCfg').onclick=()=>{const c=S.cfg,v=V(),ano=new Date().getFullYear(),ni=(id,val,st='0.01')=>`<input id="${id}" type="number" step="${st}" min="0" inputmode="decimal" value="${esc(val)}">`;
+ const rect=c.secs.map((s,i)=>[s,i]).filter(([s])=>!s.perfil),prof=c.secs.map((s,i)=>[s,i]).filter(([s])=>s.perfil);
  $('#cfgBody').innerHTML=`<label>Nome da embarcação<input id="cEmb" value="${esc(c.embarcacao)}"></label>
- ${c.poroes.map((h,hi)=>`<h3>${esc(h.nome)}</h3><div class="scroll"><table class="tb"><thead><tr><th>Secção</th><th>Largura (m)</th><th>Comprimento (m)</th><th>Altura (m)</th><th>Largura à proa (m)</th><th>Afunila em (m)</th><th>Peso máx. (kg)</th></tr></thead><tbody>${h.secs.map((s,i)=>{const k=hi+'_'+i;return `<tr><td><input id="sN${k}" value="${esc(s.nome)}"></td><td>${ni('sW'+k,s.larg)}</td><td>${ni('sL'+k,s.comp)}</td><td>${ni('sH'+k,s.alt)}</td><td>${ni('sA'+k,s.lp)}</td><td>${ni('sT'+k,s.lt)}</td><td>${ni('sP'+k,s.pmax,'1')}</td></tr>`}).join('')}</tbody></table></div>`).join('')}
- <p class="hint">Largura à proa 0 = secção retangular. «Afunila em» é o comprimento, a contar da proa, ao longo do qual a largura passa da largura à proa para a largura máxima. Peso máximo 0 = sem limite.</p>
+ <h3>${esc(porNome('re'))} — secções</h3><div class="scroll"><table class="tb"><thead><tr><th>Nome</th><th>Largura (m)</th><th>Comprimento (m)</th><th>Altura (m)</th><th>Peso máx. (kg)</th></tr></thead><tbody>${rect.map(([s,i])=>`<tr><td><input id="sN${i}" value="${esc(s.nome)}"></td><td>${ni('sW'+i,s.larg)}</td><td>${ni('sL'+i,s.comp)}</td><td>${ni('sH'+i,s.alt)}</td><td>${ni('sP'+i,s.pmax,'1')}</td></tr>`).join('')}</tbody></table></div>
+ ${prof.map(([s,i])=>`<h3>${esc(s.nome)}</h3><div class="g2"><label>Nome<input id="sN${i}" value="${esc(s.nome)}"></label><label>Comprimento (m)${ni('sL'+i,s.comp)}</label><label>Altura (m)${ni('sH'+i,s.alt)}</label><label>Peso máx. (kg)${ni('sP'+i,s.pmax,'1')}</label></div>
+  <p class="hint">Largura ao longo do porão, medida a partir da proa (0 m). Deixe linhas em branco se não precisar.</p>
+  <div class="scroll"><table class="tb"><thead><tr><th>Distância à proa (m)</th><th>Largura (m)</th></tr></thead><tbody>${[0,1,2,3,4,5].map(k=>{const r=s.perfil[k]||['',''];return `<tr><td>${ni(`pY${i}_${k}`,r[0])}</td><td>${ni(`pW${i}_${k}`,r[1])}</td></tr>`}).join('')}</tbody></table></div>`).join('')}
+ <p class="hint">Peso máximo 0 = sem limite.</p>
  <h3>Peso das garrafas (kg)</h3><div class="g2"><label>13 kg cheia${ni('g13c',c.gas['13'].c,'0.1')}</label><label>13 kg vazia${ni('g13v',c.gas['13'].v,'0.1')}</label><label>45 kg cheia${ni('g45c',c.gas['45'].c,'0.1')}</label><label>45 kg vazia${ni('g45v',c.gas['45'].v,'0.1')}</label></div>
  <h3>Medidas das grades novas</h3>${['13','45'].map(k=>{const g=c.grades[k];return `<p style="margin:8px 0 4px;font-weight:700">Grade de ${k} kg</p><div class="g2"><label>Comprimento (m)${ni('r'+k+'l',g.l)}</label><label>Largura (m)${ni('r'+k+'w',g.w)}</label><label>Altura (m)${ni('r'+k+'h',g.h)}</label><label>Tara (kg)${ni('r'+k+'t',g.tara,'1')}</label><label>Garrafas por grade${ni('r'+k+'c',g.cap,'1')}</label></div>`}).join('')}
  <h3>Encaixe e numeração</h3><div class="g2"><label>Encaixe ao arrastar<select id="cGrid">${[[0.01,'1 cm'],[0.05,'5 cm'],[0.1,'10 cm'],[0.25,'25 cm']].map(([v2,t])=>`<option value="${v2}"${+c.grid===v2?' selected':''}>${t}</option>`).join('')}</select></label>
  <label>Nº desta viagem${ni('vN',v.num,'1')}</label><label>Ano desta viagem${ni('vA',v.ano,'1')}</label><label>Próximo Nº em ${ano}${ni('cNx',c.next[ano]||1,'1')}</label></div>`;
  abrir('#mS')};
 $('#sOk').onclick=()=>{const c=S.cfg,g=id=>num($('#'+id).value),v=V(),ano=new Date().getFullYear();c.embarcacao=$('#cEmb').value.trim();
- c.poroes.forEach((h,hi)=>h.secs.forEach((s,i)=>{const k=hi+'_'+i;s.nome=$('#sN'+k).value.trim()||s.nome;s.larg=g('sW'+k)||s.larg;s.comp=g('sL'+k)||s.comp;s.alt=g('sH'+k)||s.alt;s.lp=g('sA'+k);s.lt=Math.min(g('sT'+k),s.comp);s.pmax=g('sP'+k);if(h.secs.length===1)h.nome=s.nome}));
+ c.secs.forEach((s,i)=>{s.nome=$('#sN'+i).value.trim()||s.nome;if(!s.perfil)s.larg=g('sW'+i)||s.larg;s.comp=g('sL'+i)||s.comp;s.alt=g('sH'+i)||s.alt;s.pmax=g('sP'+i);
+  if(s.perfil){let P=[0,1,2,3,4,5].map(k=>[$(`#pY${i}_${k}`).value,$(`#pW${i}_${k}`).value]).filter(([y,w])=>y!==''&&w!=='').map(([y,w])=>[Math.min(num(y),s.comp),num(w)]).filter(([,w])=>w>0).sort((a,b)=>a[0]-b[0]);
+   if(P.length>=2){if(P[0][0]>0)P.unshift([0,P[0][1]]);if(P[P.length-1][0]<s.comp)P.push([s.comp,P[P.length-1][1]]);s.perfil=P;s.larg=Math.max(...P.map(r=>r[1]))}else toast('O perfil precisa de pelo menos 2 linhas — mantido o anterior.')}});
  c.gas['13'].c=g('g13c');c.gas['13'].v=g('g13v');c.gas['45'].c=g('g45c');c.gas['45'].v=g('g45v');
  ['13','45'].forEach(k=>{const r=c.grades[k];r.l=g('r'+k+'l')||r.l;r.w=g('r'+k+'w')||r.w;r.h=g('r'+k+'h')||r.h;r.tara=g('r'+k+'t');r.cap=Math.round(g('r'+k+'c'))});
  c.grid=num($('#cGrid').value)||0.05;v.num=Math.max(1,Math.round(g('vN')));v.ano=Math.round(g('vA'))||v.ano;c.next[ano]=Math.max(1,Math.round(g('cNx')));
  save();fechar('#mS');fillAdd();renderAll();toast('Definições guardadas.')};
 
 /* ---------- impressão ---------- */
-function imprimir(){const v=V(),hs=holds().filter(h=>itensH(v,h).length);
- const bloco=h=>{const {ss,T}=stats(v,h),av=avisos(v,h);return `<h2 style="margin-top:12px">${esc(h.nome)} — ${nf(T.peso)} kg</h2>${planSVG(v,h,'p')}
- <table><thead><tr><th>Secção</th><th>Volume</th><th>C × L × A (m)</th><th class="n">Níveis</th><th class="n">Garrafas C/V</th><th class="n">Peso (kg)</th><th>ONU</th><th>Destinatário</th></tr></thead><tbody>${ordem(v).filter(it=>holdOf(it.sec)===h).map(it=>{const nv=Math.max(1,num(it.niv));return `<tr><td>${esc(secById(it.sec).nome)}</td><td>${esc(it.desc||TIPOS[it.tipo]?.n)}</td><td>${nf(it.l,2)} × ${nf(it.w,2)} × ${nf(it.h,2)}</td><td class="n">${nv}</td><td class="n">${isGas(it)?`${num(it.cheias)*nv} / ${num(it.vazias)*nv}`:''}</td><td class="n">${nf(pesoT(it))}</td><td>${esc(it.onu)}</td><td>${esc(it.dest)}</td></tr>`}).join('')}</tbody>
- <tfoot><tr><th colspan="4">${T.n} volumes</th><th class="n">${nf(T.c)} / ${nf(T.vz)}</th><th class="n">${nf(T.peso)}</th><th colspan="2"></th></tr></tfoot></table>
- <p><b>Ocupação:</b> ${ss.map(o=>`${esc(o.s.nome)} ${nf(o.peso)} kg, piso ${nf(o.area/secArea(o.s)*100)} %`).join(' · ')}<br><b>Centro de gravidade:</b> ${T.peso?`${Math.abs(T.tcg)<0.005?'sobre o eixo':nf(Math.abs(T.tcg),2)+' m para '+(T.tcg>0?'Estibordo':'Bombordo')}; ${nf(Math.abs(T.lcg),2)} m para ${T.lcg>0?'ré':'vante'} do meio do porão`:'—'}${av.length?`<br><b>Avisos:</b> ${av.join('; ')}`:''}</p>`};
- const t=totV(v);
- $('#pr').innerHTML=`<h1>Plano de Carga</h1>
+function imprimir(){const v=V(),{ss,T}=stats(v),av=avisos(v),usados=S.cfg.poroes.filter(p=>stats(v,p.id).T.n),ps=usados.length?usados:S.cfg.poroes;
+ $('#pr').innerHTML=`<h1>Plano de Carga dos Porões</h1>
  <div class="pg"><span><b>Embarcação:</b> ${esc(S.cfg.embarcacao||'—')}</span><span><b>Viagem Nº:</b> ${v.num}/${v.ano}</span><span><b>Data:</b> ${dPT(v.data)} ${esc(v.hora)}</span><span><b>Origem:</b> ${esc(v.origem||'—')}</span><span><b>Destino:</b> ${esc(v.destino||'—')}</span><span><b>Mestre:</b> ${esc(v.mestre||'—')}</span></div>
- <p><b>Total da viagem:</b> ${t.n} volumes · ${nf(t.c)} garrafas cheias, ${nf(t.vz)} vazias · ${nf(t.peso)} kg${v.obs?`<br><b>Observações:</b> ${esc(v.obs)}`:''}</p>
- ${hs.length?hs.map(bloco).join('<div style="break-before:page"></div>'):'<p>Sem carga.</p>'}
+ <div class="pp">${ps.map(p=>`<div><h2>${esc(p.nome)} — ${nf(stats(v,p.id).T.peso)} kg</h2>${planSVG(v,true,p.id)}</div>`).join('')}</div>
+ <table><thead><tr><th>Porão / secção</th><th>Volume</th><th>C × L × A (m)</th><th class="n">Níveis</th><th class="n">Garrafas C/V</th><th class="n">Peso (kg)</th><th>ONU</th><th>Destinatário</th></tr></thead><tbody>${ordem(v).map(it=>{const nv=Math.max(1,num(it.niv));return `<tr><td>${esc(secNome(secO(it.sec)))}</td><td>${esc(it.desc||TIPOS[it.tipo]?.n)}</td><td>${nf(it.l,2)} × ${nf(it.w,2)} × ${nf(it.h,2)}</td><td class="n">${nv}</td><td class="n">${isGas(it)?`${num(it.cheias)*nv} / ${num(it.vazias)*nv}`:''}</td><td class="n">${nf(pesoT(it))}</td><td>${esc(it.onu)}</td><td>${esc(it.dest)}</td></tr>`}).join('')}</tbody>
+ <tfoot><tr><th colspan="4">Total: ${T.n} volumes</th><th class="n">${nf(T.c)} / ${nf(T.vz)}</th><th class="n">${nf(T.peso)}</th><th colspan="2"></th></tr></tfoot></table>
+ <div class="pg" style="margin-top:8px">${ss.map(o=>`<span><b>${esc(secNome(o.s))}:</b> ${nf(o.peso)} kg · piso ${nf(o.area/areaS(o.s)*100)} %</span>`).join('')}</div>
+ <p><b>Centro de gravidade transversal:</b> ${T.peso?(Math.abs(T.tcg)<0.005?'sobre o eixo':nf(Math.abs(T.tcg),2)+' m para '+(T.tcg>0?'Estibordo':'Bombordo')):'—'}${av.length?`<br><b>Avisos:</b> ${av.join('; ')}`:''}${v.obs?`<br><b>Observações:</b> ${esc(v.obs)}`:''}</p>
  <div class="sig"><div>O Mestre</div><div>Data</div></div>
  <p class="pf">App criada por Nuno Prazeres · nprazeres2@gmail.com · 963198539</p>`;
  try{window.print()}catch(e){toast('A impressão não está disponível nesta janela.')}}
-$('#bPrint').onclick=imprimir;$('#bPrint2').onclick=imprimir;$('#bPrint3').onclick=imprimir;
+$('#bPrint').onclick=imprimir;$('#bPrint2').onclick=imprimir;
 
 fillAdd();renderAll();
 }
